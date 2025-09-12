@@ -1,0 +1,450 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to deep black and dark blue gradient color scheme */
+  --background: #000000;
+  --foreground: #f8fafc;
+  --card: #0a0a0a;
+  --card-foreground: #f1f5f9;
+  --popover: #0a0a0a;
+  --popover-foreground: #f8fafc;
+  --primary: #1e40af;
+  --primary-foreground: #ffffff;
+  --secondary: #1e3a8a;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #94a3b8;
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #2a2a2a;
+  --input: #1a1a1a;
+  --ring: rgba(30, 64, 175, 0.5);
+  --chart-1: #1e40af;
+  --chart-2: #1e3a8a;
+  --chart-3: #3b82f6;
+  --chart-4: #60a5fa;
+  --chart-5: #93c5fd;
+  --radius: 0.75rem;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #1e40af;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3b82f6;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: rgba(30, 64, 175, 0.5);
+}
+
+.dark {
+  /* Maintained deep black and dark blue gradient consistency */
+  --background: #000000;
+  --foreground: #f8fafc;
+  --card: #0a0a0a;
+  --card-foreground: #f1f5f9;
+  --popover: #0a0a0a;
+  --popover-foreground: #f8fafc;
+  --primary: #1e40af;
+  --primary-foreground: #ffffff;
+  --secondary: #1e3a8a;
+  --secondary-foreground: #f8fafc;
+  --muted: #1a1a1a;
+  --muted-foreground: #94a3b8;
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #f8fafc;
+  --border: #2a2a2a;
+  --input: #1a1a1a;
+  --ring: rgba(30, 64, 175, 0.5);
+  --chart-1: #1e40af;
+  --chart-2: #1e3a8a;
+  --chart-3: #3b82f6;
+  --chart-4: #60a5fa;
+  --chart-5: #93c5fd;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #1e40af;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3b82f6;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: rgba(30, 64, 175, 0.5);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added custom animations for the hanging ID card */
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(3deg);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Enhanced particle animations and sophisticated effects */
+@keyframes advanced-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-50vh) rotate(180deg) scale(1.2);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(360deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes sophisticated-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4), 0 0 40px rgba(59, 130, 246, 0.2), inset 0 0 20px
+      rgba(59, 130, 246, 0.1);
+  }
+  33% {
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.5), 0 0 60px rgba(220, 38, 38, 0.3), inset 0 0 30px rgba(220, 38, 38, 0.1);
+  }
+  66% {
+    box-shadow: 0 0 25px rgba(30, 64, 175, 0.4), 0 0 50px rgba(30, 64, 175, 0.2), inset 0 0 25px rgba(30, 64, 175, 0.1);
+  }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes card-hover-glow {
+  0%,
+  100% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(59, 130, 246, 0.2);
+  }
+  50% {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(59, 130, 246, 0.4), 0 0 80px rgba(220, 38, 38, 0.2);
+  }
+}
+
+.sophisticated-glow {
+  animation: sophisticated-glow 4s ease-in-out infinite;
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg, #3b82f6 0%, #dc2626 25%, #1e40af 50%, #dc2626 75%, #3b82f6 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-shimmer 3s linear infinite;
+}
+
+.card-hover-glow:hover {
+  animation: card-hover-glow 2s ease-in-out infinite;
+}
+
+/* Enhanced particle system */
+.particles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: advanced-float linear infinite;
+  filter: blur(0.5px);
+}
+
+.particle:nth-child(3n) {
+  animation-duration: 12s;
+  filter: blur(1px);
+}
+
+.particle:nth-child(3n + 1) {
+  animation-duration: 18s;
+  filter: blur(0.8px);
+}
+
+.particle:nth-child(3n + 2) {
+  animation-duration: 25s;
+  filter: blur(0.3px);
+}
+
+.glow-effect {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.pulse-border {
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+.slide-in-left {
+  animation: slide-in-left 0.8s ease-out forwards;
+}
+
+.slide-in-right {
+  animation: slide-in-right 0.8s ease-out forwards;
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animate-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.animate-delay-800 {
+  animation-delay: 0.8s;
+}
+
+.swing-animation {
+  animation: swing 4s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.card-flip {
+  perspective: 1000px;
+}
+
+.card-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card-flip:hover .card-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.card-flip-front,
+.card-flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 0.75rem;
+}
+
+.card-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Network particle system classes */
+.network-particles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.network-particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: network-particle-float linear infinite;
+  filter: blur(0.5px);
+}
+
+.network-line {
+  animation: network-line-pulse 2s ease-in-out infinite;
+}
+
+.sophisticated-glow-v2 {
+  animation: sophisticated-glow-v2 4s ease-in-out infinite;
+}
+
+.text-shimmer-v2 {
+  background: linear-gradient(90deg, #1e40af 0%, #3b82f6 25%, #1e3a8a 50%, #60a5fa 75%, #1e40af 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-shimmer-v2 3s linear infinite;
+}
+
+.radar-sweep {
+  animation: radar-sweep 4s linear infinite;
+}
+
+.skill-point {
+  animation: skill-point-pulse 2s ease-in-out infinite;
+}
+
+@keyframes network-particle-float {
+  0% {
+    transform: translateY(100vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(50vh) translateX(var(--random-x, 0px)) rotate(180deg);
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-100px) translateX(var(--random-x-end, 0px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes network-line-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    stroke-width: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+    stroke-width: 1;
+  }
+}
+
+@keyframes sophisticated-glow-v2 {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(30, 64, 175, 0.4), 0 0 40px rgba(30, 64, 175, 0.2), inset 0 0 20px rgba(30, 64, 175, 0.1);
+  }
+  33% {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.5), 0 0 60px rgba(59, 130, 246, 0.3), inset 0 0 30px
+      rgba(59, 130, 246, 0.1);
+  }
+  66% {
+    box-shadow: 0 0 25px rgba(30, 58, 138, 0.4), 0 0 50px rgba(30, 58, 138, 0.2), inset 0 0 25px rgba(30, 58, 138, 0.1);
+  }
+}
+
+@keyframes text-shimmer-v2 {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes skill-point-pulse {
+  0%,
+  100% {
+    r: 3;
+    fill-opacity: 0.8;
+  }
+  50% {
+    r: 5;
+    fill-opacity: 1;
+  }
+}
